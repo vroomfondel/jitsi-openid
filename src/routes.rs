@@ -362,7 +362,7 @@ fn create_jitsi_jwt(
   let token = jsonwebtoken::encode(
     &Header::default(),
     &claims,
-    &EncodingKey::from_secret(secret.as_bytes()),
+    &EncodingKey::from_secret(secret.as_bytes())?,
   )?;
 
   Ok(token)
