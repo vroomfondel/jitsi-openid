@@ -19,18 +19,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   libssl-dev \
   && rm -rf /var/lib/apt/lists/*
 
-RUN cargo new --bin jitsi-openid
-
 WORKDIR /jitsi-openid
 
 COPY ./Cargo.lock ./Cargo.lock
 COPY ./Cargo.toml ./Cargo.toml
-
-RUN cargo build --release \
-  && rm src/*.rs target/release/deps/jitsi_openid*
-
 COPY ./src ./src
-RUN cargo build --release
+RUN cargo build --release --locked
 
 FROM debian:bookworm-slim
 
